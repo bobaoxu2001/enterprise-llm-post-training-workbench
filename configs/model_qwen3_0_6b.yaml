@@ -1,0 +1,5 @@
+model_name: Qwen/Qwen3-0.6B
+trust_remote_code: true
+torch_dtype: bfloat16
+fallback_model: HuggingFaceTB/SmolLM2-360M
+max_seq_length: 2048

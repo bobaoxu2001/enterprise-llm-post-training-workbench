@@ -1,0 +1,8 @@
+dataset_path: data/processed/sft_train.jsonl
+variants: [baseline, sft, dpo]
+max_examples: 50
+required_gates:
+  json_validity_rate: 0.99
+  policy_violation_rate: 0.02
+  hallucination_rate: 0.05
+  intent_accuracy: 0.80

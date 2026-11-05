@@ -1,0 +1,13 @@
+{
+  "examples": 3,
+  "duplicate_examples": 0,
+  "corrupted_json_indices": [],
+  "very_long_example_indices": [],
+  "intent_distribution": {
+    "return_size": 1,
+    "refund_status": 1,
+    "timing_4": 1
+  },
+  "majority_class_share": 0.333,
+  "regressions_against_baseline": []
+}

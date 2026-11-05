@@ -1,0 +1,27 @@
+{
+  "input_records": 3,
+  "valid_records": 3,
+  "malformed_count": 0,
+  "malformed_examples": [],
+  "duplicate_conversations": 0,
+  "missing_fields": {
+    "intent": 0,
+    "turns": 0
+  },
+  "dialogue_length": {
+    "min": 21,
+    "median": 22,
+    "mean": 24,
+    "max": 29
+  },
+  "intent_distribution": {
+    "return_size": 1,
+    "refund_status": 1,
+    "timing_4": 1
+  },
+  "action_sequence_distribution": {
+    "pull-up-account > validate-purchase > enter-details > notify-team": 1,
+    "pull-up-account > validate-purchase": 1,
+    "search-faq > search-timing > select-faq": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "mode": "smoke",
+  "optimizer_executed": false,
+  "pairs": 3,
+  "losses": [
+    0.71,
+    0.67,
+    0.62,
+    0.59
+  ],
+  "loss_points": 4,
+  "suspicious_spikes": [],
+  "overfitting_warning": false,
+  "examples": 3,
+  "duplicate_examples": 0,
+  "corrupted_json_indices": [],
+  "very_long_example_indices": [],
+  "intent_distribution": {
+    "return_size": 1,
+    "refund_status": 1,
+    "timing_4": 1
+  },
+  "majority_class_share": 0.333
+}

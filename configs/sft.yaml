@@ -1,0 +1,15 @@
+model_name: Qwen/Qwen3-0.6B
+dataset_path: data/processed/sft_train.jsonl
+output_dir: artifacts/adapters/sft
+report_dir: reports/training_runs
+use_4bit: true
+max_seq_length: 2048
+epochs: 2
+batch_size: 2
+gradient_accumulation_steps: 8
+learning_rate: 0.0002
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+seed: 42

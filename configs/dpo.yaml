@@ -1,0 +1,12 @@
+model_name: Qwen/Qwen3-0.6B
+dataset_path: data/preference_pairs/dpo_train.jsonl
+output_dir: artifacts/adapters/dpo
+report_dir: reports/training_runs
+sft_adapter_path: artifacts/adapters/sft
+epochs: 1
+batch_size: 1
+gradient_accumulation_steps: 8
+max_seq_length: 2048
+learning_rate: 0.000005
+beta: 0.1
+seed: 42

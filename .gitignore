@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+.DS_Store
+.env
+dist/
+*.egg-info/
+
+# Raw upstream data can contain fictional PII and should be fetched locally.
+data/raw/*.json
+data/raw/*.gz
+!data/raw/.gitkeep
+
+# Full runs can be large; only curated sample evidence is committed.
+artifacts/adapters/*
+!artifacts/adapters/.gitkeep
+reports/training_runs/*.jsonl

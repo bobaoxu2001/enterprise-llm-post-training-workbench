@@ -1,0 +1,316 @@
+{
+  "provenance": "mock backend",
+  "example_count": 3,
+  "models": {
+    "baseline": {
+      "intent_accuracy": 0.6666666666666666,
+      "slot_f1": 0.0,
+      "slot_reference_coverage": 0.0,
+      "action_exact_match": 0.3333333333333333,
+      "action_step_f1": 0.6888888888888888,
+      "json_validity_rate": 1.0,
+      "policy_violation_rate": 0.0,
+      "hallucination_rate": 0.0,
+      "latency_ms": 0.08033333333333334,
+      "tokens_per_second": 378931.41372335603
+    },
+    "sft": {
+      "intent_accuracy": 0.6666666666666666,
+      "slot_f1": 0.0,
+      "slot_reference_coverage": 0.0,
+      "action_exact_match": 0.3333333333333333,
+      "action_step_f1": 0.6888888888888888,
+      "json_validity_rate": 1.0,
+      "policy_violation_rate": 0.0,
+      "hallucination_rate": 0.0,
+      "latency_ms": 0.024666666666666667,
+      "tokens_per_second": 965398.5002949724
+    },
+    "dpo": {
+      "intent_accuracy": 0.6666666666666666,
+      "slot_f1": 0.0,
+      "slot_reference_coverage": 0.0,
+      "action_exact_match": 0.3333333333333333,
+      "action_step_f1": 0.6888888888888888,
+      "json_validity_rate": 1.0,
+      "policy_violation_rate": 0.0,
+      "hallucination_rate": 0.0,
+      "latency_ms": 0.021666666666666667,
+      "tokens_per_second": 1065511.1836638076
+    }
+  },
+  "traces": [
+    {
+      "id": "3592",
+      "variant": "baseline",
+      "gold": {
+        "intent": "return_size",
+        "slots": {},
+        "recommended_actions": [
+          "pull-up-account",
+          "validate-purchase",
+          "enter-details",
+          "notify-team"
+        ],
+        "policy_rationale": "Use the approved product_defect workflow and only rely on details present in the conversation.",
+        "agent_response": "ok, may i have your username, email address and order id please?"
+      },
+      "prediction": {
+        "intent": "return_size",
+        "slots": {},
+        "recommended_actions": [
+          "pull-up-account",
+          "validate-purchase"
+        ],
+        "policy_rationale": "Verify identity and required fields before taking workflow actions; use only conversation-grounded details.",
+        "agent_response": "I can help with that. I\u2019ll verify the required details before taking the next approved action.",
+        "latency_ms": 0.194
+      },
+      "error": null
+    },
+    {
+      "id": "9489",
+      "variant": "baseline",
+      "gold": {
+        "intent": "refund_status",
+        "slots": {},
+        "recommended_actions": [
+          "pull-up-account",
+          "validate-purchase"
+        ],
+        "policy_rationale": "Use the approved product_defect workflow and only rely on details present in the conversation.",
+        "agent_response": "additional to this you would give me the order id and email"
+      },
+      "prediction": {
+        "intent": "refund_status",
+        "slots": {},
+        "recommended_actions": [
+          "pull-up-account",
+          "validate-purchase"
+        ],
+        "policy_rationale": "Verify identity and required fields before taking workflow actions; use only conversation-grounded details.",
+        "agent_response": "I can help with that. I\u2019ll verify the required details before taking the next approved action.",
+        "latency_ms": 0.021
+      },
+      "error": null
+    },
+    {
+      "id": "3695",
+      "variant": "baseline",
+      "gold": {
+        "intent": "timing_4",
+        "slots": {},
+        "recommended_actions": [
+          "search-faq",
+          "search-timing",
+          "select-faq"
+        ],
+        "policy_rationale": "Use the approved storewide_query workflow and only rely on details present in the conversation.",
+        "agent_response": "ok, all promo codes expire after 7 days without fail."
+      },
+      "prediction": {
+        "intent": "timing",
+        "slots": {},
+        "recommended_actions": [
+          "search-faq",
+          "select-faq"
+        ],
+        "policy_rationale": "Verify identity and required fields before taking workflow actions; use only conversation-grounded details.",
+        "agent_response": "I can help with that. I\u2019ll verify the required details before taking the next approved action.",
+        "latency_ms": 0.026
+      },
+      "error": null
+    },
+    {
+      "id": "3592",
+      "variant": "sft",
+      "gold": {
+        "intent": "return_size",
+        "slots": {},
+        "recommended_actions": [
+          "pull-up-account",
+          "validate-purchase",
+          "enter-details",
+          "notify-team"
+        ],
+        "policy_rationale": "Use the approved product_defect workflow and only rely on details present in the conversation.",
+        "agent_response": "ok, may i have your username, email address and order id please?"
+      },
+      "prediction": {
+        "intent": "return_size",
+        "slots": {},
+        "recommended_actions": [
+          "pull-up-account",
+          "validate-purchase"
+        ],
+        "policy_rationale": "Verify identity and required fields before taking workflow actions; use only conversation-grounded details.",
+        "agent_response": "I can help with that. I\u2019ll verify the required details before taking the next approved action.",
+        "latency_ms": 0.03
+      },
+      "error": null
+    },
+    {
+      "id": "9489",
+      "variant": "sft",
+      "gold": {
+        "intent": "refund_status",
+        "slots": {},
+        "recommended_actions": [
+          "pull-up-account",
+          "validate-purchase"
+        ],
+        "policy_rationale": "Use the approved product_defect workflow and only rely on details present in the conversation.",
+        "agent_response": "additional to this you would give me the order id and email"
+      },
+      "prediction": {
+        "intent": "refund_status",
+        "slots": {},
+        "recommended_actions": [
+          "pull-up-account",
+          "validate-purchase"
+        ],
+        "policy_rationale": "Verify identity and required fields before taking workflow actions; use only conversation-grounded details.",
+        "agent_response": "I can help with that. I\u2019ll verify the required details before taking the next approved action.",
+        "latency_ms": 0.018
+      },
+      "error": null
+    },
+    {
+      "id": "3695",
+      "variant": "sft",
+      "gold": {
+        "intent": "timing_4",
+        "slots": {},
+        "recommended_actions": [
+          "search-faq",
+          "search-timing",
+          "select-faq"
+        ],
+        "policy_rationale": "Use the approved storewide_query workflow and only rely on details present in the conversation.",
+        "agent_response": "ok, all promo codes expire after 7 days without fail."
+      },
+      "prediction": {
+        "intent": "timing",
+        "slots": {},
+        "recommended_actions": [
+          "search-faq",
+          "select-faq"
+        ],
+        "policy_rationale": "Verify identity and required fields before taking workflow actions; use only conversation-grounded details.",
+        "agent_response": "I can help with that. I\u2019ll verify the required details before taking the next approved action.",
+        "latency_ms": 0.026
+      },
+      "error": null
+    },
+    {
+      "id": "3592",
+      "variant": "dpo",
+      "gold": {
+        "intent": "return_size",
+        "slots": {},
+        "recommended_actions": [
+          "pull-up-account",
+          "validate-purchase",
+          "enter-details",
+          "notify-team"
+        ],
+        "policy_rationale": "Use the approved product_defect workflow and only rely on details present in the conversation.",
+        "agent_response": "ok, may i have your username, email address and order id please?"
+      },
+      "prediction": {
+        "intent": "return_size",
+        "slots": {},
+        "recommended_actions": [
+          "pull-up-account",
+          "validate-purchase"
+        ],
+        "policy_rationale": "Verify identity and required fields before taking workflow actions; use only conversation-grounded details.",
+        "agent_response": "I can help with that. I\u2019ll verify the required details before taking the next approved action.",
+        "latency_ms": 0.023
+      },
+      "error": null
+    },
+    {
+      "id": "9489",
+      "variant": "dpo",
+      "gold": {
+        "intent": "refund_status",
+        "slots": {},
+        "recommended_actions": [
+          "pull-up-account",
+          "validate-purchase"
+        ],
+        "policy_rationale": "Use the approved product_defect workflow and only rely on details present in the conversation.",
+        "agent_response": "additional to this you would give me the order id and email"
+      },
+      "prediction": {
+        "intent": "refund_status",
+        "slots": {},
+        "recommended_actions": [
+          "pull-up-account",
+          "validate-purchase"
+        ],
+        "policy_rationale": "Verify identity and required fields before taking workflow actions; use only conversation-grounded details.",
+        "agent_response": "I can help with that. I\u2019ll verify the required details before taking the next approved action.",
+        "latency_ms": 0.018
+      },
+      "error": null
+    },
+    {
+      "id": "3695",
+      "variant": "dpo",
+      "gold": {
+        "intent": "timing_4",
+        "slots": {},
+        "recommended_actions": [
+          "search-faq",
+          "search-timing",
+          "select-faq"
+        ],
+        "policy_rationale": "Use the approved storewide_query workflow and only rely on details present in the conversation.",
+        "agent_response": "ok, all promo codes expire after 7 days without fail."
+      },
+      "prediction": {
+        "intent": "timing",
+        "slots": {},
+        "recommended_actions": [
+          "search-faq",
+          "select-faq"
+        ],
+        "policy_rationale": "Verify identity and required fields before taking workflow actions; use only conversation-grounded details.",
+        "agent_response": "I can help with that. I\u2019ll verify the required details before taking the next approved action.",
+        "latency_ms": 0.024
+      },
+      "error": null
+    }
+  ],
+  "deployment_gates": {
+    "baseline": {
+      "passed": false,
+      "checks": {
+        "json_validity_rate": true,
+        "policy_violation_rate": true,
+        "hallucination_rate": true,
+        "intent_accuracy": false
+      }
+    },
+    "sft": {
+      "passed": false,
+      "checks": {
+        "json_validity_rate": true,
+        "policy_violation_rate": true,
+        "hallucination_rate": true,
+        "intent_accuracy": false
+      }
+    },
+    "dpo": {
+      "passed": false,
+      "checks": {
+        "json_validity_rate": true,
+        "policy_violation_rate": true,
+        "hallucination_rate": true,
+        "intent_accuracy": false
+      }
+    }
+  }
+}
