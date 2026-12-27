@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+from src.data.jsonl import read_rows, write_rows
 from src.data.schema import CleanDialogue, SFTExample, StructuredResponse, Turn
 
 SYSTEM = "You are an enterprise support copilot. Return exactly one JSON object matching the requested schema; do not add markdown."
@@ -57,19 +58,21 @@ def make_example(dialogue: CleanDialogue) -> SFTExample:
     )
 
 
-def run(input_path: Path, output_path: Path) -> int:
-    rows = [make_example(CleanDialogue.model_validate_json(line)) for line in input_path.read_text().splitlines() if line.strip()]
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text("".join(row.model_dump_json() + "\n" for row in rows))
-    return len(rows)
+def run(input_path: Path, output_path: Path, *, split: str = "train") -> int:
+    # The bundled demo uses "sample". Never fold evaluation rows into training.
+    allowed = {"train", "sample"} if split == "train" else {split}
+    rows = (make_example(row) for row in read_rows(input_path, CleanDialogue) if row.source_split in allowed)
+    return write_rows(output_path, rows)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", type=Path, default=Path("data/processed/dialogues.jsonl"))
-    parser.add_argument("--output", type=Path, default=Path("data/processed/sft_train.jsonl"))
+    parser.add_argument("--split", choices=("train", "dev", "test"), default="train")
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    print(f"wrote {run(args.input, args.output)} SFT examples")
+    output = args.output or Path(f"data/processed/sft_{args.split}.jsonl")
+    print(f"wrote {run(args.input, output, split=args.split)} SFT examples")
 
 
 if __name__ == "__main__":

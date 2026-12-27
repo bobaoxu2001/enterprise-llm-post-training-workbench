@@ -11,6 +11,7 @@ from pathlib import Path
 from statistics import mean, median
 from typing import Any
 
+from src.data.jsonl import write_rows
 from src.data.schema import CleanDialogue, Turn
 
 SENSITIVE_KEYS = {"customer_name", "email", "phone", "street_address", "full_address", "username"}
@@ -128,9 +129,8 @@ def load_records(input_path: Path) -> list[dict[str, Any]]:
 def run(input_path: Path, output_path: Path, report_path: Path) -> dict[str, Any]:
     records = load_records(input_path)
     cleaned, report = clean_records(records)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text("".join(row.model_dump_json() + "\n" for row in cleaned))
+    write_rows(output_path, cleaned)
     report_path.write_text(json.dumps(report, indent=2))
     return report
 

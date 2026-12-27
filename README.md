@@ -206,7 +206,7 @@ Promotion should proceed from offline replay to shadow mode to agent-assist. No 
 
 ## Limitations and next experiments
 
-1. Run the full ABCD corpus with split-preserving train/dev/test outputs and audit label leakage at each cut point.
+1. Audit label leakage on the full ABCD corpus. The SFT builder defaults to train (including demo samples). Use `python -m src.data.build_sft_dataset --split dev` and `--split test` for separate evaluation files. The DPO builder rejects missing or non-training split metadata. Empty or invalid builds fail without replacing an existing JSONL file.
 2. Establish a true Qwen baseline on frozen examples, then run SFT across at least three seeds.
 3. Replace deterministic negatives with policy-owner and support-agent preferences; measure inter-annotator agreement before DPO.
 4. Add semantic policy judges only after calibrating them against human labels; retain the transparent heuristics as a backstop.

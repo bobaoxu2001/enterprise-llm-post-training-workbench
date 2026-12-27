@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+from src.data.jsonl import read_rows, write_rows
 from src.data.schema import PreferencePair, SFTExample, StructuredResponse
 
 
@@ -37,15 +38,21 @@ def corrupt(chosen: StructuredResponse, variant: int) -> tuple[StructuredRespons
 def make_pair(example: SFTExample, variant: int = 0) -> PreferencePair:
     chosen = StructuredResponse.model_validate_json(example.response)
     rejected, reason = corrupt(chosen, variant)
+    if rejected == chosen:
+        # Reversing a singleton action list (among other cases) is a no-op.
+        rejected = chosen.model_copy(update={"intent": f"unrelated_{chosen.intent}"})
+        reason = "wrong_intent"
     return PreferencePair(prompt=example.prompt, chosen=chosen.model_dump_json(), rejected=rejected.model_dump_json(), rejection_reason=reason)
 
 
 def run(input_path: Path, output_path: Path) -> int:
-    examples = [SFTExample.model_validate_json(line) for line in input_path.read_text().splitlines() if line.strip()]
-    pairs = [make_pair(example, index) for index, example in enumerate(examples)]
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text("".join(pair.model_dump_json() + "\n" for pair in pairs))
-    return len(pairs)
+    def training_pairs():
+        for index, example in enumerate(read_rows(input_path, SFTExample)):
+            if example.metadata.get("split") not in {"train", "sample"}:
+                raise ValueError("DPO training requires train or sample metadata")
+            yield make_pair(example, index)
+
+    return write_rows(output_path, training_pairs())
 
 
 def main() -> None:
